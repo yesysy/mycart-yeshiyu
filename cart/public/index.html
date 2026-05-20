@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>优选商城购物车</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a href="./profile.html" style="text-decoration: none; color: inherit;">你好，请登录</a>
+        <a href="./index.html" style="text-decoration: none; color: inherit;">购物车</a>
+        <a href="./mall.html" style="text-decoration: none; color: inherit;">商城</a>
+        <span>客户服务</span>
+      </div>
+    </header>
+
+    <section class="masthead">
+      <div class="brand">
+        <div class="brand__mark">优</div>
+        <div>
+          <strong>优选商城</strong>
+          <span>购物车</span>
+        </div>
+      </div>
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="搜索购物车商品 / 推荐商品" />
+        <button type="submit">搜索</button>
+      </form>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <div class="service-pill">自营好货 · 极速配送 · 价保无忧</div>
+        <a href="./mall.html" style="text-decoration: none; color: var(--red); font-size: 13px; font-weight: 600; padding: 8px 12px; background: var(--soft-red); border-radius: 4px; white-space: nowrap;">🛍️ 逛商城</a>
+      </div>
+    </section>
+
+    <main class="page">
+      <section class="cart-panel">
+        <div class="panel-head">
+          <h1>全部商品 <span id="totalCount">0</span></h1>
+          <div class="delivery">配送至：杭州市浙江经济职业技术学院</div>
+        </div>
+
+        <div class="cart-table">
+          <div class="table-head">
+            <label class="check-row">
+              <input id="selectAllTop" type="checkbox" />
+              <span>全选</span>
+            </label>
+            <span>商品</span>
+            <span>单价</span>
+            <span>数量</span>
+            <span>小计</span>
+            <span>操作</span>
+          </div>
+          <div id="cartList" class="cart-list"></div>
+        </div>
+      </section>
+
+      <aside class="summary-panel">
+        <div class="summary-card">
+          <h2>结算明细</h2>
+          <div class="summary-line">
+            <span>已选商品</span>
+            <strong><span id="selectedCount">0</span> 件</strong>
+          </div>
+          <div class="summary-line">
+            <span>商品总价</span>
+            <strong id="totalPrice">¥0.00</strong>
+          </div>
+          <div class="summary-line discount">
+            <span>促销优惠</span>
+            <strong id="discount">-¥0.00</strong>
+          </div>
+          <div class="summary-total">
+            <span>应付总额</span>
+            <strong id="payable">¥0.00</strong>
+          </div>
+          <button id="checkoutBtn" class="checkout-btn">去结算</button>
+          <p class="summary-note">满 ¥1000 减 ¥50，满 ¥2500 减 ¥120，满 ¥5000 减 ¥260</p>
+        </div>
+      </aside>
+
+      <section class="recommend-panel">
+        <div class="section-title">
+          <h2>为你推荐</h2>
+          <span>猜你喜欢</span>
+        </div>
+        <div id="recommendList" class="recommend-grid"></div>
+      </section>
+    </main>
+
+    <div class="settle-bar">
+      <label class="check-row">
+        <input id="selectAllBottom" type="checkbox" />
+        <span>全选</span>
+      </label>
+      <button id="deleteSelectedBtn" class="link-btn">删除选中商品</button>
+      <div class="settle-bar__spacer"></div>
+      <span>已选 <strong id="barSelectedCount">0</strong> 件</span>
+      <span>合计：<strong id="barPayable">¥0.00</strong></span>
+      <button id="barCheckoutBtn" class="bar-checkout">结算</button>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

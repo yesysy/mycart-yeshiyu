@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>逛商城 - 优选商城</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .mall-page {
+        background: var(--bg);
+        min-height: 100vh;
+      }
+
+      .mall-wrapper {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* 筛选栏 */
+      .filter-bar {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 20px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .filter-label {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .filter-tag {
+        padding: 6px 12px;
+        background: #f0f0f0;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .filter-tag:hover,
+      .filter-tag.active {
+        background: var(--soft-red);
+        border-color: var(--red);
+        color: var(--red);
+      }
+
+      /* 排序栏 */
+      .sort-bar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+        font-size: 13px;
+      }
+
+      .sort-item {
+        padding: 8px 12px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .sort-item:hover,
+      .sort-item.active {
+        background: var(--red);
+        color: white;
+        border-color: var(--red);
+      }
+
+      /* 商品网格 */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 40px;
+      }
+
+      .product-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .product-card:hover {
+        border-color: var(--red);
+        box-shadow: 0 4px 12px rgba(226, 35, 26, 0.1);
+        transform: translateY(-4px);
+      }
+
+      .product-image {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        background: #f5f5f5;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .product-info {
+        padding: 12px;
+      }
+
+      .product-title {
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--ink);
+        margin-bottom: 8px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .product-meta {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 8px;
+        font-size: 11px;
+        flex-wrap: wrap;
+      }
+
+      .meta-badge {
+        background: var(--soft-red);
+        color: var(--red);
+        padding: 1px 4px;
+        border-radius: 2px;
+      }
+
+      .product-price {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .current-price {
+        font-size: 16px;
+        color: var(--red);
+        font-weight: bold;
+      }
+
+      .original-price {
+        font-size: 12px;
+        color: #9ca3af;
+        text-decoration: line-through;
+      }
+
+      .product-btn {
+        width: 100%;
+        padding: 8px;
+        background: var(--red);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .product-btn:hover {
+        background: var(--red-dark);
+      }
+
+      /* 分页 */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 40px;
+      }
+
+      .page-item {
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .page-item:hover,
+      .page-item.active {
+        background: var(--red);
+        color: white;
+        border-color: var(--red);
+      }
+
+      /* 其他链接 */
+      .mall-links {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+
+      .mall-links a {
+        color: var(--red);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .mall-links a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        .product-grid {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 12px;
+        }
+
+        .filter-bar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .sort-bar {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a href="./profile.html" style="text-decoration: none; color: inherit;">你好，请登录</a>
+        <a href="./index.html" style="text-decoration: none; color: inherit;">购物车</a>
+        <a href="./mall.html" style="text-decoration: none; color: inherit;">商城</a>
+        <span>客户服务</span>
+      </div>
+    </header>
+
+    <section class="masthead">
+      <div class="brand">
+        <div class="brand__mark">优</div>
+        <div>
+          <strong>优选商城</strong>
+          <span>购物车</span>
+        </div>
+      </div>
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="搜索商品 / 店铺" />
+        <button type="submit">搜索</button>
+      </form>
+      <div class="service-pill">自营好货 · 极速配送 · 价保无忧</div>
+    </section>
+
+    <div class="mall-page">
+      <div class="mall-wrapper">
+        <!-- 排序栏 -->
+        <div class="sort-bar">
+          <div class="sort-item active">综合排序</div>
+          <div class="sort-item">价格 ↑</div>
+          <div class="sort-item">价格 ↓</div>
+          <div class="sort-item">销量最高</div>
+          <div class="sort-item">最新上架</div>
+        </div>
+
+        <!-- 商品网格 -->
+        <div class="product-grid" id="productGrid">
+          <!-- 商品卡片动态生成 -->
+        </div>
+
+        <!-- 分页 -->
+        <div class="pagination">
+          <div class="page-item active">1</div>
+          <div class="page-item">2</div>
+          <div class="page-item">3</div>
+          <div class="page-item">4</div>
+          <div class="page-item">5</div>
+        </div>
+
+        <!-- 页脚链接 -->
+        <div class="mall-links">
+          <a href="./index.html">← 返回购物车</a>
+          <a href="./profile.html">查看个人中心</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script>
+      const products = [];
+      let allProducts = [];
+
+      const money = new Intl.NumberFormat("zh-CN", {
+        style: "currency",
+        currency: "CNY"
+      });
+
+      // 获取所有商品
+      async function loadProducts() {
+        try {
+          const response = await fetch('/api/products');
+          const data = await response.json();
+          allProducts = data.products || [];
+          renderProducts(allProducts);
+        } catch (error) {
+          console.error('加载商品失败:', error);
+        }
+      }
+
+      // 渲染商品
+      function renderProducts(productsToShow) {
+        const grid = document.getElementById('productGrid');
+        grid.innerHTML = productsToShow.map(product => `
+          <div class="product-card">
+            <img src="${product.image}" alt="${product.title}" class="product-image" />
+            <div class="product-info">
+              <div class="product-title">${product.title}</div>
+              <div class="product-meta">
+                <span class="meta-badge">${product.tag}</span>
+                <span style="font-size: 11px; color: var(--muted);">${product.shop}</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price">${money.format(product.price)}</span>
+                <span class="original-price">${money.format(product.originalPrice)}</span>
+              </div>
+              <button class="product-btn" onclick="addToCart('${product.id}')">加入购物车</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 添加到购物车
+      async function addToCart(productId) {
+        try {
+          const response = await fetch('/api/cart', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId, quantity: 1 })
+          });
+          if (response.ok) {
+            showToast('✓ 已加入购物车');
+          }
+        } catch (error) {
+          showToast('添加失败');
+        }
+      }
+
+      // 提示信息
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 1800);
+      }
+
+      // 排序
+      document.querySelectorAll('.sort-item').forEach((item, index) => {
+        item.addEventListener('click', () => {
+          document.querySelectorAll('.sort-item').forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+          
+          let sorted = [...allProducts];
+          if (index === 1) sorted.sort((a, b) => a.price - b.price);
+          if (index === 2) sorted.sort((a, b) => b.price - a.price);
+          renderProducts(sorted);
+        });
+      });
+
+      // 搜索
+      document.getElementById('searchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+        const filtered = allProducts.filter(p => 
+          p.title.toLowerCase().includes(keyword) || 
+          p.shop.toLowerCase().includes(keyword)
+        );
+        renderProducts(filtered);
+      });
+
+      // 初始加载
+      loadProducts();
+    </script>
+  </body>
+</html>

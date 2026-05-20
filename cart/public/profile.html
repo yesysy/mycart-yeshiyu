@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人中心 - 优选商城</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .profile-page {
+        background: var(--bg);
+        min-height: 100vh;
+      }
+
+      .profile-wrapper {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* 用户信息卡片 */
+      .user-card {
+        background: linear-gradient(135deg, var(--soft-red) 0%, #fff 100%);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .user-avatar {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--red) 0%, #ff6b5b 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 32px;
+        font-weight: bold;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(226, 35, 26, 0.2);
+      }
+
+      .user-info {
+        flex: 1;
+      }
+
+      .user-info h2 {
+        font-size: 20px;
+        color: var(--ink);
+        margin: 0 0 8px;
+      }
+
+      .user-status {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        background: #fff;
+        border: 1px solid var(--red);
+        color: var(--red);
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .user-asset {
+        display: flex;
+        gap: 40px;
+        margin-left: auto;
+      }
+
+      .asset-item {
+        text-align: center;
+      }
+
+      .asset-value {
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--red);
+        margin-bottom: 4px;
+      }
+
+      .asset-label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* 快捷菜单 */
+      .quick-menu {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0;
+        margin-bottom: 20px;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        overflow: hidden;
+      }
+
+      .menu-item {
+        padding: 16px;
+        text-align: center;
+        border-right: 1px solid var(--line);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: var(--panel);
+      }
+
+      .menu-item:last-child {
+        border-right: none;
+      }
+
+      .menu-item:hover {
+        background: var(--soft-red);
+      }
+
+      .menu-icon {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+
+      .menu-label {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      /* 订单统计 */
+      .stats-section {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      .stats-title {
+        font-size: 16px;
+        color: var(--ink);
+        margin: 0 0 16px;
+        font-weight: 700;
+      }
+
+      .stats-list {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+      }
+
+      .stat-item {
+        padding: 12px;
+        text-align: center;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .stat-item:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+
+      .stat-count {
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--red);
+        margin-bottom: 4px;
+      }
+
+      .stat-name {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* 账户信息 */
+      .info-section {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      .info-title {
+        font-size: 16px;
+        color: var(--ink);
+        margin: 0 0 16px;
+        font-weight: 700;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--soft-red);
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        font-size: 13px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .info-item:last-child {
+        border-bottom: none;
+      }
+
+      .info-key {
+        color: var(--muted);
+      }
+
+      .info-val {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* 操作按钮 */
+      .action-bar {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        padding: 10px 24px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: var(--red);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--red-dark);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: var(--red);
+        border: 1px solid var(--red);
+      }
+
+      .btn-secondary:hover {
+        background: var(--soft-red);
+      }
+
+      .back-link {
+        text-align: center;
+        padding: 20px 0;
+      }
+
+      .back-link a {
+        color: var(--red);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      @media (max-width: 768px) {
+        .user-card {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .user-asset {
+          margin-left: 0;
+          justify-content: center;
+        }
+
+        .quick-menu {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .stats-list {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .menu-item {
+          border-bottom: 1px solid var(--line);
+          border-right: none;
+        }
+
+        .menu-item:nth-child(3n) {
+          border-right: none;
+        }
+
+        .menu-item:nth-child(n + 4) {
+          border-right: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a href="./profile.html" style="text-decoration: none; color: inherit;">你好，请登录</a>
+        <a href="./index.html" style="text-decoration: none; color: inherit;">购物车</a>
+        <a href="./mall.html" style="text-decoration: none; color: inherit;">商城</a>
+        <span>客户服务</span>
+      </div>
+    </header>
+
+    <section class="masthead">
+      <div class="brand">
+        <div class="brand__mark">优</div>
+        <div>
+          <strong>优选商城</strong>
+          <span>购物车</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="profile-page">
+      <div class="profile-wrapper">
+        <!-- 用户卡片 -->
+        <div class="user-card">
+          <div class="user-avatar">Y</div>
+          <div class="user-info">
+            <h2>叶诗雨</h2>
+            <div class="user-status">
+              <span class="badge">⭐ VIP 会员</span>
+              <span class="badge">✓ 身份认证</span>
+            </div>
+          </div>
+          <div class="user-asset">
+            <div class="asset-item">
+              <div class="asset-value">¥2,580</div>
+              <div class="asset-label">账户余额</div>
+            </div>
+            <div class="asset-item">
+              <div class="asset-value">1,280</div>
+              <div class="asset-label">优选币</div>
+            </div>
+            <div class="asset-item">
+              <div class="asset-value">8</div>
+              <div class="asset-label">优惠券</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 快捷菜单 -->
+        <div class="quick-menu">
+          <div class="menu-item">
+            <div class="menu-icon">📦</div>
+            <div class="menu-label">我的订单</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-icon">❤️</div>
+            <div class="menu-label">我的收藏</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-icon">🏷️</div>
+            <div class="menu-label">优惠券</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-icon">⭐</div>
+            <div class="menu-label">我的评价</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-icon">📍</div>
+            <div class="menu-label">收货地址</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-icon">⚙️</div>
+            <div class="menu-label">账户设置</div>
+          </div>
+        </div>
+
+        <!-- 订单统计 -->
+        <div class="stats-section">
+          <h3 class="stats-title">订单统计</h3>
+          <div class="stats-list">
+            <div class="stat-item">
+              <div class="stat-count">5</div>
+              <div class="stat-name">待支付</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-count">12</div>
+              <div class="stat-name">待收货</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-count">8</div>
+              <div class="stat-name">待评价</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-count">128</div>
+              <div class="stat-name">已完成</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-count">2</div>
+              <div class="stat-name">售后/退款</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 账户信息 -->
+        <div class="info-section">
+          <h3 class="info-title">账户信息</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-key">用户名</span>
+              <span class="info-val">叶诗雨</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">邮箱</span>
+              <span class="info-val">ye***@example.com</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">手机</span>
+              <span class="info-val">138****8888</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">注册时间</span>
+              <span class="info-val">2024年3月15日</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">登录密码</span>
+              <span class="info-val">✓ 已设置</span>
+            </div>
+            <div class="info-item">
+              <span class="info-key">身份认证</span>
+              <span class="info-val">✓ 已认证</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-bar">
+          <button class="btn btn-primary">编辑资料</button>
+          <button class="btn btn-secondary">修改密码</button>
+          <button class="btn btn-secondary">退出登录</button>
+        </div>
+
+        <!-- 返回链接 -->
+        <div class="back-link">
+          <a href="./index.html">← 返回购物车</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
